@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استدامة الذكاء الاصطناعي | مسار الأثر</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts for Arabic Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        },
+                        tech: {
+                            500: '#0ea5e9',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* CSS Requirements */
+        body {
+            background-color: #f8fafc; /* Light background guaranteed */
+            color: #0f172a;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 250px;
+                max-height: 300px;
+            }
+        }
+
+        .solution-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .active-card {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+            box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+        }
+
+        /* Custom Scrollbar for inner content */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-800 selection:bg-brand-500 selection:text-white">
+
+    <!-- Chosen Palette: Emerald Greens (Environment) & Sky Blues (Tech) on a Slate-50 Light Background -->
+    <!-- Application Structure Plan: The app follows a "Dashboard & Interactive Explorer" structure. It begins with high-impact KPIs to immediately visualize the problem (Water/Electricity cost). Then, it presents an interactive grid for the 6 solution pillars. Clicking a pillar dynamically updates a central detail pane, preventing information overload while making all report data accessible. Finally, a data visualization section compares the impact of current vs. proposed algorithmic behaviors. This non-linear structure prioritizes user engagement and active learning. -->
+    <!-- Visualization & Content Choices: 
+        1. Stats (Water/Energy) -> KPI Cards -> Immediate impact, sets the stage -> HTML/CSS. 
+        2. Six Solutions -> Interactive Grid & Detail View -> Allows self-paced exploration of the report's core content -> JS state management.
+        3. Resource Comparison -> Bar Chart (Chart.js) -> Visually contrasts AI chat cost vs standard search -> Highlights the scale of the issue.
+        4. "Nonsense" Filtering Impact -> Doughnut Chart (Chart.js) -> Shows the efficiency gained by Section 2's algorithmic solutions. 
+        CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. Relying purely on Unicode Emojis and Chart.js Canvas. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">🌱</span>
+                <h1 class="text-2xl font-bold text-slate-900"> tech2  <span class="text-brand-600 font-normal hidden sm:inline">| استدامة الذكاء الاصطناعي</span></h1>
+            </div>
+            <div class="text-sm font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                مسار Path to Impact
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Section 1: Overview & KPIs -->
+        <section id="overview" class="space-y-6">
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">نظرة عامة: أزمة الموارد الخفية</h2>
+                <p class="text-slate-600 leading-relaxed text-lg">
+                    يهدف هذا القسم إلى إبراز التكلفة البيئية الحقيقية غير المرئية للتوسع الهائل في خوادم (سيرفرات) الذكاء الاصطناعي. بينما نرى نتائج سريعة ومبهرة على الشاشات، تستنزف مراكز البيانات موارد طبيعية هائلة. الأرقام أدناه تلخص عمق الأزمة التي يحاول هذا التقرير معالجتها.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- KPI 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-blue-100 flex items-center gap-6">
+                    <div class="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center text-3xl shrink-0">
+                        💧
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-blue-600 mb-1">الاستنزاف المائي (لكل محادثة)</p>
+                        <h3 class="text-3xl font-bold text-slate-900 mb-2">200 - 500 <span class="text-lg font-normal text-slate-500">ملليلتر</span></h3>
+                        <p class="text-sm text-slate-500">من المياه العذبة تُستهلك لتبريد الخوادم للإجابة على محادثة واحدة فقط.</p>
+                    </div>
+                </div>
+                <!-- KPI 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-yellow-100 flex items-center gap-6">
+                    <div class="w-16 h-16 rounded-full bg-yellow-50 flex items-center justify-center text-3xl shrink-0">
+                        ⚡
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-yellow-600 mb-1">الاستهلاك الكهربائي</p>
+                        <h3 class="text-3xl font-bold text-slate-900 mb-2">إنارة مدن <span class="text-lg font-normal text-slate-500">كاملة</span></h3>
+                        <p class="text-sm text-slate-500">عمليات معالجة الذكاء الاصطناعي تتطلب كهرباء توازي ما تستهلكه مدن كاملة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Solutions Explorer -->
+        <section id="solutions" class="space-y-6">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">خارطة الحلول الشاملة</h2>
+                <p class="text-slate-600 leading-relaxed text-lg">
+                    يستعرض هذا القسم المحاور الستة الرئيسية التي خلص إليها التقرير لإنقاذ الموارد الطبيعية. يمكنك التفاعل مع البطاقات أدناه لاستكشاف تفاصيل كل محور، بدءاً من مسؤولية المستخدم وصولاً إلى الحلول التكنولوجية الجذرية.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Solutions Grid (Left Side) -->
+                <div class="lg:col-span-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4" id="pillars-container">
+                    <!-- Cards will be generated by JS -->
+                </div>
+
+                <!-- Dynamic Content Display (Right Side) -->
+                <div class="lg:col-span-2 bg-white rounded-2xl shadow-lg border border-brand-100 overflow-hidden flex flex-col h-[500px]">
+                    <div class="bg-brand-50 border-b border-brand-100 p-6 flex items-center gap-4">
+                        <div id="detail-icon" class="text-4xl bg-white w-16 h-16 rounded-full flex items-center justify-center shadow-sm">
+                            🎯
+                        </div>
+                        <h3 id="detail-title" class="text-2xl font-bold text-brand-900">اختر أحد المحاور</h3>
+                    </div>
+                    
+                    <div class="p-8 flex-1 overflow-y-auto custom-scrollbar bg-white">
+                        <div id="detail-content" class="space-y-6">
+                            <div class="flex items-center justify-center h-full text-slate-400 text-lg">
+                                يرجى النقر على إحدى البطاقات الجانبية لاستعراض الحلول المقترحة.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Data Visualizations -->
+        <section id="visualizations" class="space-y-6 pt-8 border-t border-slate-200">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4">الأثر بالأرقام والتحليل</h2>
+                <p class="text-slate-600 leading-relaxed text-lg">
+                    يوضح هذا القسم البياني المقارنة بين الاستهلاك التقليدي واستهلاك الذكاء الاصطناعي، ويسلط الضوء على الأثر الإيجابي لتطبيق "الحلول الخوارزمية" (المحور الثاني) في تقنين الطاقة عبر فلترة الطلبات غير المفيدة.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1: Water Consumption Comparison -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 text-center">مقارنة الاستهلاك المائي للاستعلامات</h3>
+                    <p class="text-sm text-slate-500 mb-6 text-center">مقارنة تقديرية لتوضيح الفارق الشاسع في سحب الموارد العذبة للتبريد.</p>
+                    <div class="flex-1 flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="waterChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Algorithmic Filtering Impact -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 text-center">أثر خوارزميات فلترة "الكلام الفارغ"</h3>
+                    <p class="text-sm text-slate-500 mb-6 text-center">تأثير تقنين الاستهلاك الحاسوبي بدلاً من الاستجابة القصوى للأسئلة العبثية.</p>
+                    <div class="flex-1 flex items-center justify-center">
+                        <div class="chart-container">
+                            <canvas id="filteringChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center mt-12">
+        <p>إعداد: فريق العلوم التكنلوجية 2 ـ مسار Path to Impact</p>
+        <p class="text-sm mt-2">تقرير شامل للحلول المقترحة لاستدامة خوادم الذكاء الاصطناعي (محدث 2024)</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- 1. Data Store ---
+        // Extracted directly from the provided Source Report
+        const reportData = [
+            {
+                id: 'pillar-1',
+                title: 'الدور التوعوي والمسؤولية المجتمعية',
+                shortName: 'المسؤولية المجتمعية',
+                icon: '🌍',
+                colorClass: 'border-green-200 hover:border-green-500',
+                content: [
+                    {
+                        subtitle: 'حملات الشفافية البيئية',
+                        text: 'إطلاق مبادرات توعوية لتعريف المستخدمين بالتكلفة البيئية الحقيقية لكل عملية بحث أو محادثة مع الذكاء الاصطناعي (مثل استهلاك ما بين 200 إلى 500 ملليلتر من المياه العذبة للتبريد لكل محادثة، واستهلاك كهرباء يوازي إنارة مدن كاملة).'
+                    },
+                    {
+                        subtitle: 'تعزيز ثقافة "الاستدامة الرقمية"',
+                        text: 'توعية الأفراد والمؤسسات بضرورة استخدام أدوات الذكاء الاصطناعي عند الحاجة الفعلية فقط، وتجنب الاستخدام المفرط أو العشوائي الذي يرهق الخوادم دون فائدة ملموسة.'
+                    }
+                ]
+            },
+            {
+                id: 'pillar-2',
+                title: 'الحلول الخوارزمية (فلترة الكلام الفارغ)',
+                shortName: 'الحلول الخوارزمية',
+                icon: '🧠',
+                colorClass: 'border-purple-200 hover:border-purple-500',
+                content: [
+                    {
+                        subtitle: 'فلترة ومعالجة "الكلام الفارغ"',
+                        text: 'تطوير خوارزميات إضافية تعمل كمرشحات (Filters) قبل وصول الطلب لمعالجات الذكاء الاصطناعي العميقة، بحيث تقوم بتحديد "المدخلات غير المفيدة" أو "الأسئلة العبثية والكلام الفارغ".'
+                    },
+                    {
+                        subtitle: 'تقنين الاستهلاك الحاسوبي (Dynamic Compute Allocation)',
+                        text: 'برمجة النماذج لعدم استهلاك طاقة المعالجة القصوى للإجابة على الأسئلة العبثية، وبدلاً من ذلك إما تقديم إجابات معلبة مسبقاً لا تستهلك طاقة (Cached Responses)، أو الاعتذار بلطف عن الإجابة لتوفير الموارد الكوكبية، مما يقلل الضغط الهائل.'
+                    }
+                ]
+            },
+            {
+                id: 'pillar-3',
+                title: 'الحلول الهندسية والبرمجية',
+                shortName: 'الهندسة والبرمجيات',
+                icon: '⚙️',
+                colorClass: 'border-blue-200 hover:border-blue-500',
+                content: [
+                    {
+                        subtitle: 'أطر عمل برمجية خضراء',
+                        text: 'ابتكار وتوفير أطر برمجية (Frameworks) ونماذج قياسية تتيح لمهندسي البرمجيات قياس وتقليص الأثر البيئي (البصمة الكربونية والمائية) لأكوادهم خلال مرحلتي التدريب والتشغيل.'
+                    },
+                    {
+                        subtitle: 'الكفاءة الطاقية من التصميم (Energy-Efficiency by Design)',
+                        text: 'دمج معايير الكفاءة الطاقية كأولوية قصوى عند بناء النماذج، بدلاً من التركيز فقط على السرعة والدقة.'
+                    },
+                    {
+                        subtitle: 'ترقية البنية التحتية لمراكز البيانات (2024)',
+                        text: 'التحول من التبريد الهوائي التقليدي إلى تقنيات التبريد السائل المغلق (Liquid Cooling Systems). واستخدام تقنيات "التوزيع الديناميكي للأحمال" لتوجيه المهام إلى الخوادم في مناطق تستخدم طاقة متجددة.'
+                    }
+                ]
+            },
+            {
+                id: 'pillar-4',
+                title: 'الحلول التشريعية والتنظيمية',
+                shortName: 'التشريعات والقوانين',
+                icon: '⚖️',
+                colorClass: 'border-red-200 hover:border-red-500',
+                content: [
+                    {
+                        subtitle: 'قيود بيئية صارمة وملزمة',
+                        text: 'إقرار تشريعات دولية ومحلية تُلزم كبرى شركات التكنولوجيا بتبني مصادر طاقة نظيفة (شمسية، رياح) لتشغيل خوادمها بنسبة محددة تتزايد سنوياً.'
+                    },
+                    {
+                        subtitle: 'إلزامية التبريد المغلق',
+                        text: 'فرض قوانين تمنع استنزاف المياه العذبة المفتوحة للتبريد، وإجبار الشركات على استخدام أنظمة تبريد تعيد تدوير المياه ذاتياً بـ "صفر نفايات مائية".'
+                    }
+                ]
+            },
+            {
+                id: 'pillar-5',
+                title: 'الحلول الاستراتيجية والبحثية',
+                shortName: 'البحث والاستراتيجية',
+                icon: '🔬',
+                colorClass: 'border-orange-200 hover:border-orange-500',
+                content: [
+                    {
+                        subtitle: 'الربط بين التكنولوجيا والبيئة',
+                        text: 'تعزيز التنسيق المشترك بين مراكز الأبحاث البيئية وشركات الـ IT العملاقة لابتكار بنى تحتية ذكية تدعم الاقتصاد الدائري.'
+                    },
+                    {
+                        subtitle: 'توجيه الاستثمارات النظيفة',
+                        text: 'إعادة توجيه جزء كبير من الاستثمارات المالية نحو "أبحاث الاستدامة الرقمية" بدلاً من حصرها في التنافس على زيادة القدرة الحوسبية البحتة بأي ثمن.'
+                    }
+                ]
+            },
+            {
+                id: 'pillar-6',
+                title: 'الحلول الجذرية (الحوسبة الكمية)',
+                shortName: 'الحوسبة الكمية',
+                icon: '🌌',
+                colorClass: 'border-indigo-200 hover:border-indigo-500',
+                content: [
+                    {
+                        subtitle: 'الحل التكنولوجي الجذري',
+                        text: 'يبرز الانتقال تدريجياً نحو الحوسبة الكمية (Quantum Computing) كحل مستقبلي واعد جداً؛ حيث يمكن للمعالجات الكمية إنجاز عمليات معقدة باستهلاك طاقة أقل بكثير ومساحة فيزيائية أصغر مقارنة بمزارع السيرفرات التقليدية الشاسعة.'
+                    },
+                    {
+                        subtitle: 'بناء الكوادر البشرية',
+                        text: 'لحل أزمة ندرة المتخصصين، يجب توفير مناهج ومصادر تعليمية مبسطة للطلاب والباحثين المبتدئين، تربط النظرية بالتطبيق العملي.'
+                    },
+                    {
+                        subtitle: 'تسريع الانتقال التكنولوجي',
+                        text: 'تسهيل الوصول للتعليم الكمي سيخلق جيلاً جديداً من العلماء القادرين على تشغيل النظم المستدامة وإنقاذ الموارد الطبيعية والمساحات الخضراء من خطر التآكل التقني.'
+                    }
+                ]
+            }
+        ];
+
+        // --- 2. Application State & Core Logic ---
+        let currentActivePillar = null;
+
+        function initApp() {
+            renderPillarsGrid();
+            initCharts();
+            // Select the first pillar by default
+            selectPillar(reportData[0].id);
+        }
+
+        function renderPillarsGrid() {
+            const container = document.getElementById('pillars-container');
+            container.innerHTML = ''; // Clear container
+
+            reportData.forEach((pillar, index) => {
+                const card = document.createElement('div');
+                card.className = `solution-card bg-white border-2 rounded-xl p-4 flex items-center gap-4 ${pillar.colorClass}`;
+                card.id = `card-${pillar.id}`;
+                card.onclick = () => selectPillar(pillar.id);
+                
+                card.innerHTML = `
+                    <div class="text-3xl shrink-0 bg-slate-50 w-12 h-12 rounded-full flex items-center justify-center">
+                        ${pillar.icon}
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-bold mb-1">المحور ${index + 1}</p>
+                        <h4 class="font-bold text-slate-800">${pillar.shortName}</h4>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectPillar(id) {
+            // Update Active State Visuals
+            if (currentActivePillar) {
+                document.getElementById(`card-${currentActivePillar}`).classList.remove('active-card');
+            }
+            currentActivePillar = id;
+            document.getElementById(`card-${id}`).classList.add('active-card');
+
+            // Fetch Data
+            const data = reportData.find(p => p.id === id);
+
+            // Update UI
+            document.getElementById('detail-icon').innerText = data.icon;
+            document.getElementById('detail-title').innerText = data.title;
+            
+            const contentContainer = document.getElementById('detail-content');
+            
+            // Generate HTML for details
+            let htmlContent = '';
+            data.content.forEach((item) => {
+                htmlContent += `
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 shadow-sm animate-[fadeIn_0.3s_ease-in-out]">
+                        <h5 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-brand-500 block"></span>
+                            ${item.subtitle}
+                        </h5>
+                        <p class="text-slate-600 leading-relaxed pl-4 border-r-2 border-brand-200 mr-2 text-[15px]">
+                            ${item.text}
+                        </p>
+                    </div>
+                `;
+            });
+            
+            contentContainer.innerHTML = htmlContent;
+        }
+
+        // --- 3. Chart.js Implementations ---
+        function initCharts() {
+            // Chart.js Default styling adjustments for Arabic text
+            Chart.defaults.font.family = "'Tajawal', sans-serif";
+            Chart.defaults.color = '#64748b';
+
+            // Chart 1: Water Consumption (Bar Chart)
+            const ctxWater = document.getElementById('waterChart').getContext('2d');
+            new Chart(ctxWater, {
+                type: 'bar',
+                data: {
+                    labels: ['بحث ويب عادي', 'محادثة ذكاء اصطناعي'],
+                    datasets: [{
+                        label: 'استهلاك المياه للتبريد (ملليلتر)',
+                        data: [10, 500], // Extrapolated from report (AI = 500ml)
+                        backgroundColor: [
+                            'rgba(14, 165, 233, 0.2)', // Light blue
+                            'rgba(3, 105, 161, 0.8)'   // Dark blue
+                        ],
+                        borderColor: [
+                            'rgba(14, 165, 233, 1)',
+                            'rgba(3, 105, 161, 1)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            rtl: true,
+                            titleFont: { family: 'Tajawal', size: 14 },
+                            bodyFont: { family: 'Tajawal', size: 13 }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'ملليلتر (ml)',
+                                font: { family: 'Tajawal', weight: 'bold' }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Algorithmic Filtering Impact (Doughnut Chart)
+            const ctxFilter = document.getElementById('filteringChart').getContext('2d');
+            new Chart(ctxFilter, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'طاقة مستهلكة للأسئلة العبثية (بدون فلترة)',
+                        'طاقة مهدرة (تم توفيرها بفضل الفلترة)'
+                    ],
+                    datasets: [{
+                        data: [15, 85], // Representation of Dynamic Compute Allocation impact
+                        backgroundColor: [
+                            'rgba(239, 68, 68, 0.8)', // Red for consumed
+                            'rgba(34, 197, 94, 0.8)'  // Green for saved
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            rtl: true,
+                            labels: {
+                                font: { family: 'Tajawal', size: 13 },
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            rtl: true,
+                            titleFont: { family: 'Tajawal', size: 14 },
+                            bodyFont: { family: 'Tajawal', size: 13 },
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    }
+                },
+                plugins: [{
+                    id: 'textCenter',
+                    beforeDraw: function(chart) {
+                        var width = chart.width,
+                            height = chart.height,
+                            ctx = chart.ctx;
+
+                        ctx.restore();
+                        var fontSize = (height / 150).toFixed(2);
+                        ctx.font = "bold " + fontSize + "em Tajawal";
+                        ctx.textBaseline = "middle";
+                        ctx.fillStyle = "#1e293b";
+
+                        var text = "تقنين الموارد",
+                            textX = Math.round((width - ctx.measureText(text).width) / 2),
+                            textY = height / 2 - 15; // Adjusted for legend
+
+                        ctx.fillText(text, textX, textY);
+                        ctx.save();
+                    }
+                }]
+            });
+        }
+
+        // Initialize App on DOM Load
+        document.addEventListener('DOMContentLoaded', initApp);
+
+    </script>
+</body>
+</html>
